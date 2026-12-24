@@ -1,4 +1,4 @@
-from items import Weapon, Potion
+from items import Amulet, Armor, Weapon, Potion
 from heroes import Warrior, Mage, Rogue, Hero
 from battle import team_attack
 
@@ -24,13 +24,19 @@ def main():
     legolas.inventory.add_item(daggers)
     legolas.equip(daggers)
 
+    armor = Armor("Кольчуга", weight=5.0, defense=15)
+    amulet = Amulet("Амулет світла", weight=0.2, magic_power=10)
+    aragorn.inventory.add_item(armor)
+    aragorn.inventory.add_item(amulet)
+
     print(f"Вага рюкзака {aragorn.name}: {aragorn.inventory.current_weight()} / {aragorn.inventory.max_weight} кг")
     print(f"Вага рюкзака {gandalf.name}: {gandalf.inventory.current_weight()} / {gandalf.inventory.max_weight} кг")
     print(f"Вага рюкзака {legolas.name}: {legolas.inventory.current_weight()} / {legolas.inventory.max_weight} кг")
 
 
-    # Сюди додайте об'єкти нових класів, яки ви створили у модулі items
-
+    print(f"Броня в інвентарі героя {aragorn.name}:")
+    for armor in aragorn.inventory.get_armors():
+        print(armor)
 
 
 if __name__ == "__main__":
