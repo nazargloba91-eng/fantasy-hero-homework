@@ -19,6 +19,24 @@ class Potion(Item):
         self.heal_amount = heal_amount
 
 
+class Armor(Item):
+    def __init__(self, name: str, weight: float, defense: int):
+        super().__init__(name, weight)
+        self.defense = defense
+
+    def __str__(self):
+        return f"{super().__str__()}, захист: {self.defense}"
+
+
+class Amulet(Item):
+    def __init__(self, name: str, weight: float, magic_power: int):
+        super().__init__(name, weight)
+        self.magic_power = magic_power
+
+    def __str__(self):
+        return f"{super().__str__()}, магічна сила: {self.magic_power}"
+
+
 class Inventory:
     def __init__(self, max_weight: float = 20.0):
         self.max_weight = max_weight
