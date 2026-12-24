@@ -56,6 +56,9 @@ class Inventory:
     def get_potions(self) -> list[Potion]:
        return [item for item in self.items if isinstance(item, Potion)]
 
+    def get_armors(self) -> list[Armor]:
+        return [item for item in self.items if isinstance(item, Armor)]
+
     def remove_item(self, item: Item):
         if item in self.items:
             self.items.remove(item)
